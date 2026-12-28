@@ -1,377 +1,248 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="bn"&gt;
-&lt;head&gt;
-&lt;meta charset="UTF-8" /&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /&gt;
-&lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;
-&lt;meta name="mobile-web-app-capable" content="yes" /&gt;
-&lt;meta name="theme-color" content="#0f172a" /&gt;
-&lt;title&gt;দৈনিক দেশের পত্র — অ্যাড ও স্পন্সরশিপ CRM&lt;/title&gt;
-&lt;style&gt;
-  :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --primary: #0f172a;
-    --accent: #0284c7;
-    --accent-soft: #e0f2fe;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-    --warning: #d97706;
-    --info: #2563eb;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
-  header { background: var(--primary); color: #fff; padding: 16px 20px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
-  header h1 { font-size: 18px; font-weight: 700; }
-  header p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-  .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-  @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-  .kpi .label { font-size: 12px; color: var(--muted); }
-  .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--primary); }
-  .progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
-  .progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
-  .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #16a34a); width: 0%; transition: width 0.3s ease; }
-  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .playbook { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.5; }
-  .playbook strong { display: block; color: #0369a1; margin-bottom: 4px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .org-name { font-size: 15px; font-weight: 700; color: var(--primary); }
-  .badge-mid { display: inline-block; background: #dcfce7; color: #166534; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-  .org-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .contact-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--text); }
-  .contact-box div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .contact-box a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  .copy-mini { border: 1px solid var(--border); background: #fff; color: var(--primary); border-radius: 6px; padding: 2px 7px; font-size: 11px; cursor: pointer; }
-  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  @media (max-width: 520px) { .track-grid { grid-template-columns: 1fr; } }
-  .track-field { display: flex; flex-direction: column; gap: 3px; }
-  .track-field label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .track-field input, .track-field select { border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 12px; background: #fff; }
-  select.status-sel { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 600; background: #f8fafc; }
-  .note-row { display: flex; gap: 8px; margin-top: 8px; }
-  .note-row input { flex: 1; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; }
-  .btn { border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--primary); color: #fff; }
-  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
-  .section-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 18px; }
-  .section-box h3 { font-size: 15px; margin-bottom: 10px; }
-  textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; min-height: 76px; margin-bottom: 8px; }
-  .log-item { border-top: 1px solid var(--border); padding: 8px 0; font-size: 12px; }
-  .log-time { color: var(--muted); font-size: 11px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 12px; display: none; z-index: 50; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;header&gt;
-  &lt;h1&gt;দৈনিক দেশের পত্র — অ্যাড ও স্পন্সরশিপ CRM&lt;/h1&gt;
-  &lt;p&gt;৪.২ মিলিয়ন ফলোয়ার • মানবিক ও হৃদয়স্পর্শী প্রতিবেদনের আউটরিচ ট্র্যাকার&lt;/p&gt;
-&lt;/header&gt;
-
-&lt;div class="container"&gt;
-  &lt;div class="kpi-grid"&gt;
-    &lt;div class="kpi"&gt;&lt;div class="label"&gt;মোট প্রতিষ্ঠান&lt;/div&gt;&lt;div class="val" id="k-total"&gt;0&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="kpi"&gt;&lt;div class="label"&gt;যোগাযোগ চলছে&lt;/div&gt;&lt;div class="val" id="k-active"&gt;0&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="kpi"&gt;&lt;div class="label"&gt;মিটিং / নেগোসিয়েশন&lt;/div&gt;&lt;div class="val" id="k-neg"&gt;0&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="kpi"&gt;&lt;div class="label"&gt;নিশ্চিত স্পন্সর&lt;/div&gt;&lt;div class="val" id="k-won" style="color:var(--success)"&gt;0&lt;/div&gt;&lt;/div&gt;
-  &lt;/div&gt;
-
-  &lt;div class="progress-wrap"&gt;
-    &lt;div class="progress-head"&gt;&lt;span&gt;সামগ্রিক আউটরিচ অগ্রগতি&lt;/span&gt;&lt;span id="prog-pct"&gt;0%&lt;/span&gt;&lt;/div&gt;
-    &lt;div class="bar-bg"&gt;&lt;div class="bar-fill" id="prog-bar"&gt;&lt;/div&gt;&lt;/div&gt;
-  &lt;/div&gt;
-
-  &lt;div class="tabs" id="tabs"&gt;&lt;/div&gt;
-  &lt;div class="playbook" id="playbook"&gt;&lt;/div&gt;
-  &lt;div id="org-list"&gt;&lt;/div&gt;
-
-  &lt;div class="section-box"&gt;
-    &lt;h3&gt;নতুন প্রতিষ্ঠান যোগ করুন&lt;/h3&gt;
-    &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"&gt;
-      &lt;input id="new-name" placeholder="প্রতিষ্ঠানের নাম" style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;" /&gt;
-      &lt;input id="new-role" placeholder="পদবি (যেমন: Head of CSR)" style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;" /&gt;
-      &lt;input id="new-email" placeholder="ইমেইল (ঐচ্ছিক)" style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;" /&gt;
-      &lt;input id="new-phone" placeholder="ফোন নম্বর (ঐচ্ছিক)" style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;" /&gt;
-    &lt;/div&gt;
-    &lt;button class="btn" onclick="addOrg()"&gt;তালিকায় যোগ করুন&lt;/button&gt;
-  &lt;/div&gt;
-
-  &lt;div class="section-box"&gt;
-    &lt;h3&gt;ডেইলি রিপোর্ট ও ফলো-আপ লগ&lt;/h3&gt;
-    &lt;textarea id="log-input" placeholder="আজ কার সাথে কথা হলো বা কী অগ্রগতি হলো লিখুন..."&gt;&lt;/textarea&gt;
-    &lt;div style="display:flex;gap:8px;flex-wrap:wrap;"&gt;
-      &lt;button class="btn" onclick="addLog()"&gt;রিপোর্ট সেভ করুন&lt;/button&gt;
-      &lt;button class="btn btn-outline" onclick="copyPitch()"&gt;বাংলা পিচিং ইমেইল কপি করুন&lt;/button&gt;
-    &lt;/div&gt;
-    &lt;div id="log-list" style="margin-top:10px;"&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="toast" id="toast"&gt;&lt;/div&gt;
-
-&lt;script&gt;
-const SEGMENTS = {
-  bank: {
-    label: "ব্যাংক (CSR)",
-    guide: "অগ্রাধিকার কৌশল: প্রথমে মিড-রেঞ্জ ব্যাংকগুলোর CSR / Sustainable Finance বিভাগে 'Social Cause Partner' হিসেবে পিচ করুন (দৈনিক দেশের পত্রের ৪.২M+ ফেসবুক রিচ তুলে ধরুন)। ইমেইল পাঠানোর পর Next Follow-up তারিখ ও প্রতিক্রিয়া আপডেট রাখুন।",
-    orgs: [
-      {
-        id: "b_sibl",
-        name: "সোশ্যাল ইসলামী ব্যাংক পিএলসি (SIBL)",
-        tier: "Mid-Tier Priority",
-        role: "Dedicated CSR Desk / Head Office",
-        email: "info@sibl-bd.com",
-        phone: "+880 9612-001122 / 16491",
-        address: "সিটি সেন্টার (লেভেল ১৯-২৩), ৯০/১ মতিঝিল বা/এ, ঢাকা-১০০০",
-        csrFocus: "শিক্ষা, স্বাস্থ্য, দুর্যোগ ব্যবস্থাপনা ও অসহায় মানুষের পুনর্বাসন",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "",
-        note: ""
-      },
-      {
-        id: "b_jamuna",
-        name: "যমুনা ব্যাংক পিএলসি (Jamuna Bank)",
-        tier: "Mid-Tier Priority",
-        role: "Jamuna Bank Foundation / CSR Desk",
-        email: "info@jamunabank.com.bd",
-        phone: "+880 9610-005678 / 16742",
-        address: "যমুনা ব্যাংক টাওয়ার, প্লট #১৪, বীর উত্তম এ.কে. খন্দকার রোড, গুলশান-১, ঢাকা",
-        csrFocus: "কৃত্রিম অঙ্গ সংযোজন, হুইলচেয়ার বিতরণ ও শীতবস্ত্র সহায়তা",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "",
-        note: ""
-      },
-      {
-        id: "b_ebl",
-        name: "ইস্টার্ন ব্যাংক পিএলসি (EBL)",
-        tier: "Mid-Tier Priority",
-        role: "Head of Brand &amp; Sustainability / CSR",
-        email: "info@ebl-bd.com",
-        phone: "+880 9666-777325 / 16230",
-        address: "১০০ গুলশান এভিনিউ, ঢাকা-১২১২",
-        csrFocus: "টেকসই উন্নয়ন (Sustainable Finance) ও সামাজিক বিনিয়োগ",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "",
-        note: ""
-      },
-      {
-        id: "b_cbc",
-        name: "কমার্শিয়াল ব্যাংক অব সিলন পিএলসি (CBC)",
-        tier: "Mid-Tier Priority",
-        role: "CSR Trust / Social &amp; Environmental Desk",
-        email: "email@combankbd.com",
-        phone: "+880 2-48810010 / 16734",
-        address: "হাদি টাওয়ার, বাড়ি নং NW(K)-1, রোড নং ৫০, গুলশান-২, ঢাকা-১২১২",
-        csrFocus: "ক্যান্সার রোগী সহায়তা (BANCAT), শিক্ষা ও পরিবেশ প্রকল্প",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "",
-        note: ""
-      },
-      {
-        id: "b_ncc",
-        name: "এনসিসি ব্যাংক পিএলসি (NCC Bank)",
-        tier: "Mid-Tier Priority",
-        role: "Nighat Mumtaz — EVP &amp; Head of Sustainable Banking",
-        email: "nighat.mumtaz@nccbank.com.bd (সাধারণ: info@nccbank.com.bd)",
-        phone: "09666-700008 (Ext: 957-101)",
-        address: "এনসিসি ব্যাংক ভবন, ১৩/১-১৩/২ তোয়েনবি সার্কুলার রোড, মতিঝিল, ঢাকা-১০০০",
-        csrFocus: "সাসটেইনেবল ব্যাংকিং ও স্থানীয় সমাজ উন্নয়ন উদ্যোগ",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "Nighat Mumtaz (EVP &amp; Head of Sustainable Banking)",
-        note: ""
-      },
-      {
-        id: "b_nbl",
-        name: "ন্যাশনাল ব্যাংক পিএলসি (National Bank)",
-        tier: "Mid-Tier Priority",
-        role: "CSR &amp; Sustainable Finance / Head Office",
-        email: "ho@nblbd.com",
-        phone: "02-41032931-40 / 16284",
-        address: "১১৬/১ কাজী নজরুল ইসলাম এভিনিউ, বাংলামোটর, ঢাকা",
-        csrFocus: "সামাজিক কল্যাণ ও স্থানীয় উন্নয়নমূলক CSR কর্মসূচি",
-        status: "Not Started",
-        lastContact: "",
-        nextFollowUp: "",
-        contactPerson: "",
-        note: ""
-      },
-      { id: "b1", name: "ডাচ-বাংলা ব্যাংক (DBBL)", role: "Head of CSR", status: "Not Started", lastContact: "", nextFollowUp: "", contactPerson: "", note: "" },
-      { id: "b2", name: "ব্র্যাক ব্যাংক (BRAC Bank)", role: "Head of Communication &amp; CSR", status: "Not Started", lastContact: "", nextFollowUp: "", contactPerson: "", note: "" },
-      { id: "b4", name: "সিটি ব্যাংক (City Bank)", role: "Head of Corporate Affairs", status: "Not Started", lastContact: "", nextFollowUp: "", contactPerson: "", note: "" },
-      { id: "b5", name: "মিউচুয়াল ট্রাস্ট ব্যাংক (MTB)", role: "Group Chief Communications Officer", status: "Not Started", lastContact: "", nextFollowUp: "", contactPerson: "", note: "" }
-    ]
-  },
-  mfs: {
-    label: "MFS ও রেমিট্যান্স",
-    guide: "টার্গেট পদবি: Head of Brand / Campaign Manager। প্রবাসী ও সাধারণ দর্শকদের আবেগ ও শেয়ারিং ক্ষমতা তুলে ধরে ব্র্যান্ডেড ইম্প্যাক্ট স্টোরি অফার করুন।",
-    orgs: [
-      { id: "m1", name: "বিকাশ (bKash)", role: "Head of Brand", status: "Not Started", note: "" },
-      { id: "m2", name: "নগদ (Nagad)", role: "Head of Public Communications", status: "Not Started", note: "" },
-      { id: "m3", name: "ট্যাপট্যাপ সেন্ড (Taptap Send)", role: "Growth Lead Bangladesh", status: "Not Started", note: "" },
-      { id: "m4", name: "রেমিটলি (Remitly)", role: "Regional Marketing Manager", status: "Not Started", note: "" }
-    ]
-  },
-  hospital: {
-    label: "হাসপাতাল ও স্বাস্থ্যসেবা",
-    guide: "টার্গেট পদবি: Head of Corporate Communications / PR। হাত-পা হারানো বা অসুস্থ রোগীর ফ্রি/স্বল্পমূল্যে চিকিৎসার 'Health Partner' হিসেবে যৌথ ভিডিও সিরিজ প্রস্তাব করুন।",
-    orgs: [
-      { id: "h1", name: "এভারকেয়ার হাসপাতাল", role: "Head of Corporate Communications", status: "Not Started", note: "" },
-      { id: "h2", name: "স্কয়ার হাসপাতাল", role: "Head of Marketing &amp; PR", status: "Not Started", note: "" },
-      { id: "h3", name: "ইউনাইটেড হাসপাতাল", role: "Chief of Communication", status: "Not Started", note: "" },
-      { id: "h4", name: "ল্যাবএইড (Labaid)", role: "Head of Brand", status: "Not Started", note: "" }
-    ]
-  },
-  ngo: {
-    label: "এনজিও ও ফাউন্ডেশন",
-    guide: "টার্গেট পদবি: Fundraising / Media Partnership Lead। ফান্ডরেইজিং ক্যাম্পেইন, হুইলচেয়ার বা কৃত্রিম অঙ্গ সংযোজন প্রজেক্টে পেইড মিডিয়া পার্টনারশিপ পিচ করুন।",
-    orgs: [
-      { id: "n1", name: "আস-সুন্নাহ ফাউন্ডেশন", role: "Media &amp; Project Coordinator", status: "Not Started", note: "" },
-      { id: "n2", name: "মাস্তুল ফাউন্ডেশন", role: "Founder / Partnership Lead", status: "Not Started", note: "" },
-      { id: "n3", name: "বিদ্যানন্দ ফাউন্ডেশন", role: "PR &amp; Communication Lead", status: "Not Started", note: "" },
-      { id: "n4", name: "সিআরপি (CRP)", role: "Rehabilitation &amp; Media Desk", status: "Not Started", note: "" }
-    ]
-  },
-  fmcg: {
-    label: "FMCG ও কর্পোরেট",
-    guide: "টার্গেট পদবি: Brand Manager / Head of CSR। বিশেষ দিবস বা মাসিক মানবিক সিরিজের 'Powered By' স্পন্সরশিপ প্যাকেজ অফার করুন।",
-    orgs: [
-      { id: "f1", name: "বসুন্ধরা গ্রুপ", role: "Head of Brand &amp; Marketing", status: "Not Started", note: "" },
-      { id: "f2", name: "মেঘনা গ্রুপ (Fresh)", role: "Senior Brand Manager", status: "Not Started", note: "" },
-      { id: "f3", name: "প্রাণ-আরএফএল গ্রুপ", role: "Head of Digital &amp; PR", status: "Not Started", note: "" },
-      { id: "f4", name: "আকিজ গ্রুপ", role: "Head of Brand", status: "Not Started", note: "" }
-    ]
-  },
-  telecom: {
-    label: "টেলিকম ও ই-কমার্স",
-    guide: "টার্গেট পদবি: Head of Media / Digital Marketing। হাই-রিচ ও পজিটিভ সেন্টিমেন্ট ক্যাম্পেইনের জন্য ৩–৫টি ভিডিওর ট্রায়াল প্যাকেজ দিন।",
-    orgs: [
-      { id: "t1", name: "গ্রামীণফোন", role: "Head of Media &amp; Digital", status: "Not Started", note: "" },
-      { id: "t2", name: "রবি আজিয়াটা", role: "Head of Brand &amp; Market Comm", status: "Not Started", note: "" },
-      { id: "t3", name: "দারাজ বাংলাদেশ", role: "Head of PR &amp; Communications", status: "Not Started", note: "" }
-    ]
-  }
-};
-
-const STATUSES = ["Not Started", "Initial Contact", "Follow-up Due", "Negotiation", "Closed Won"];
-let activeSeg = "bank";
-let state = JSON.parse(localStorage.getItem("desherpotro_crm_v2") || "null") || { segments: SEGMENTS, logs: [] };
-
-function save() { localStorage.setItem("desherpotro_crm_v2", JSON.stringify(state)); }
-function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() =&gt; t.style.display = "none", 2200); }
-function copyText(txt, label) { navigator.clipboard.writeText(txt); toast((label || "তথ্য") + " কপি হয়েছে"); }
-
-function render() {
-  const tabsEl = document.getElementById("tabs");
-  tabsEl.innerHTML = Object.entries(state.segments).map(([k, v]) =&gt;
-    '&lt;button class="tab ' + (k === activeSeg ? 'active' : '') + '" onclick="activeSeg=\'' + k + '\';render()"&gt;' + v.label + ' (' + v.orgs.length + ')&lt;/button&gt;'
-  ).join("");
-
-  const seg = state.segments[activeSeg];
-  document.getElementById("playbook").innerHTML = '&lt;strong&gt;কিভাবে কাজ করবেন (' + seg.label + '):&lt;/strong&gt;' + seg.guide;
-
-  let total = 0, active = 0, neg = 0, won = 0, score = 0;
-  Object.values(state.segments).forEach(s =&gt; s.orgs.forEach(o =&gt; {
-    total++;
-    if (o.status === "Initial Contact" || o.status === "Follow-up Due") { active++; score += 0.35; }
-    if (o.status === "Negotiation") { active++; neg++; score += 0.7; }
-    if (o.status === "Closed Won") { won++; score += 1; }
-  }));
-  document.getElementById("k-total").textContent = total;
-  document.getElementById("k-active").textContent = active;
-  document.getElementById("k-neg").textContent = neg;
-  document.getElementById("k-won").textContent = won;
-  const pct = total ? Math.round((score / total) * 100) : 0;
-  document.getElementById("prog-pct").textContent = pct + "%";
-  document.getElementById("prog-bar").style.width = pct + "%";
-
-  document.getElementById("org-list").innerHTML = seg.orgs.map((o, idx) =&gt; {
-    const cleanEmail = (o.email || '').split(' ')[0];
-    const contactHtml = (o.email || o.phone || o.address || o.csrFocus) ? (
-      '&lt;div class="contact-box"&gt;' +
-        (o.email ? '&lt;div&gt;&lt;span&gt;📧 ইমেইল: &lt;a href="mailto:' + cleanEmail + '"&gt;' + o.email + '&lt;/a&gt;&lt;/span&gt; &lt;button class="copy-mini" onclick="copyText(\'' + cleanEmail + '\', \'ইমেইল\')"&gt;কপি&lt;/button&gt;&lt;/div&gt;' : '') +
-        (o.phone ? '&lt;div&gt;&lt;span&gt;📞 ফোন: ' + o.phone + '&lt;/span&gt;&lt;/div&gt;' : '') +
-        (o.address ? '&lt;div&gt;&lt;span&gt;📍 ঠিকানা: ' + o.address + '&lt;/span&gt;&lt;/div&gt;' : '') +
-        (o.csrFocus ? '&lt;div&gt;&lt;span&gt;🎯 CSR ফোকাস: ' + o.csrFocus + '&lt;/span&gt;&lt;/div&gt;' : '') +
-      '&lt;/div&gt;'
-    ) : '';
-
-    return '&lt;div class="card"&gt;' +
-      '&lt;div class="card-top"&gt;' +
-        '&lt;div&gt;&lt;div class="org-name"&gt;' + o.name + (o.tier ? '&lt;span class="badge-mid"&gt;' + o.tier + '&lt;/span&gt;' : '') + '&lt;/div&gt;&lt;div class="org-meta"&gt;' + o.role + '&lt;/div&gt;&lt;/div&gt;' +
-        '&lt;select class="status-sel" onchange="updateField(' + idx + ', \'status\', this.value)"&gt;' +
-          STATUSES.map(st =&gt; '&lt;option value="' + st + '" ' + (o.status === st ? 'selected' : '') + '&gt;' + st + '&lt;/option&gt;').join("") +
-        '&lt;/select&gt;' +
-      '&lt;/div&gt;' +
-      contactHtml +
-      '&lt;div class="track-grid"&gt;' +
-        '&lt;div class="track-field"&gt;&lt;label&gt;যোগাযোগকৃত কর্মকর্তা (Contact Person)&lt;/label&gt;&lt;input value="' + (o.contactPerson || '').replace(/"/g, '"') + '" placeholder="নাম ও পদবি লিখুন..." onchange="updateField(' + idx + ', \'contactPerson\', this.value)" /&gt;&lt;/div&gt;' +
-        '&lt;div class="track-field"&gt;&lt;label&gt;পরবর্তী ফলো-আপ তারিখ (Next Follow-up)&lt;/label&gt;&lt;input type="date" value="' + (o.nextFollowUp || '') + '" onchange="updateField(' + idx + ', \'nextFollowUp\', this.value)" /&gt;&lt;/div&gt;' +
-      '&lt;/div&gt;' +
-      '&lt;div class="note-row"&gt;' +
-        '&lt;input value="' + (o.note || '').replace(/"/g, '"') + '" placeholder="আউটরিচ নোট, রেসপন্স বা বাজেট তথ্য লিখুন..." onchange="updateField(' + idx + ', \'note\', this.value)" /&gt;' +
-      '&lt;/div&gt;' +
-    '&lt;/div&gt;';
-  }).join("");
-
-  document.getElementById("log-list").innerHTML = state.logs.map(l =&gt;
-    '&lt;div class="log-item"&gt;&lt;div class="log-time"&gt;' + l.time + '&lt;/div&gt;&lt;div&gt;' + l.text + '&lt;/div&gt;&lt;/div&gt;'
-  ).join("");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Desherpotro - Ad Outreach CRM Dashboard</title>
+<style>
+:root {
+--primary: #1e3a8a;
+--secondary: #3b82f6;
+--background: #f3f4f6;
+--surface: #ffffff;
+--text: #1f2937;
+--text-light: #6b7280;
+--success: #10b981;
+--warning: #f59e0b;
+--danger: #ef4444;
+--border: #e5e7eb;
 }
-
-function updateField(idx, field, val) {
-  state.segments[activeSeg].orgs[idx][field] = val;
-  if (field === "status" &amp;&amp; val !== "Not Started" &amp;&amp; !state.segments[activeSeg].orgs[idx].lastContact) {
-    state.segments[activeSeg].orgs[idx].lastContact = new Date().toISOString().slice(0, 10);
-  }
-  save();
-  render();
-  toast("আপডেট সেভ হয়েছে");
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
-function addOrg() {
-  const name = document.getElementById("new-name").value.trim();
-  const role = document.getElementById("new-role").value.trim() || "Head of CSR / Brand";
-  const email = document.getElementById("new-email").value.trim();
-  const phone = document.getElementById("new-phone").value.trim();
-  if (!name) return;
-  state.segments[activeSeg].orgs.unshift({ id: "c" + Date.now(), name, role, email, phone, status: "Not Started", lastContact: "", nextFollowUp: "", contactPerson: "", note: "" });
-  document.getElementById("new-name").value = "";
-  document.getElementById("new-role").value = "";
-  document.getElementById("new-email").value = "";
-  document.getElementById("new-phone").value = "";
-  save(); render(); toast("নতুন প্রতিষ্ঠান যোগ হয়েছে");
+body {
+background-color: var(--background);
+color: var(--text);
+display: flex;
+height: 100vh;
+overflow: hidden;
 }
-
-function addLog() {
-  const txt = document.getElementById("log-input").value.trim();
-  if (!txt) return;
-  state.logs.unshift({ time: new Date().toLocaleString("bn-BD"), text: txt });
-  document.getElementById("log-input").value = "";
-  save(); render(); toast("রিপোর্ট সেভ হয়েছে");
+/* Sidebar */
+aside {
+width: 260px;
+background-color: var(--primary);
+color: white;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
 }
-
-function copyPitch() {
-  const pitch = "Subject: CSR &amp; Social Impact Partnership Proposal | The Daily Desherpotro (4.2M+ Followers)\n\nপ্রিয় [নাম/পদবি],\nআশা করি ভালো আছেন। আমি দৈনিক দেশের পত্র-এর মার্কেটিং ও অ্যাডভার্টাইজিং বিভাগে কাজ করছি। আমাদের ফেসবুক পেজে ৪.২ মিলিয়নেরও বেশি সক্রিয় ফলোয়ার রয়েছে এবং আমাদের মানবিক ও হৃদয়স্পর্শী প্রতিবেদনগুলো নিয়মিত লক্ষ লক্ষ দর্শকের কাছে পৌঁছাচ্ছে।\n\nআপনাদের ব্যাংকের চলমান CSR কার্যক্রমের সাথে সামঞ্জস্য রেখে আমরা আপনাদের প্রতিষ্ঠানকে আমাদের পরবর্তী মানবিক ভিডিও সিরিজের 'Social Cause Partner' হিসেবে যুক্ত করার প্রস্তাব দিচ্ছি। বিস্তারিত জানতে সংযুক্ত Media Kit-টি দেখার অনুরোধ রইল।\n\nধন্যবাদান্তে,\nমো. রায়হান খান\nদৈনিক দেশের পত্র";
-  navigator.clipboard.writeText(pitch);
-  toast("বাংলা পিচিং ইমেইল কপি হয়েছে");
+.brand {
+padding: 20px;
+font-size: 1.25rem;
+font-weight: bold;
+border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-render();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+.nav-links {
+list-style: none;
+padding: 20px 0;
+flex-grow: 1;
+}
+.nav-links li a {
+display: block;
+padding: 12px 20px;
+color: rgba(255,255,255,0.8);
+text-decoration: none;
+transition: 0.2s;
+}
+.nav-links li a:hover, .nav-links li.active a {
+background-color: var(--secondary);
+color: white;
+}
+/* Main Content */
+main {
+flex-grow: 1;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+}
+header {
+background-color: var(--surface);
+padding: 15px 30px;
+border-bottom: 1px solid var(--border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.user-profile {
+font-weight: 600;
+color: var(--primary);
+}
+.content-body {
+padding: 30px;
+}
+/* Dashboard Stats */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+margin-bottom: 30px;
+}
+.stat-card {
+background-color: var(--surface);
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.stat-card h3 {
+font-size: 0.875rem;
+color: var(--text-light);
+margin-bottom: 8px;
+}
+.stat-card .value {
+font-size: 1.75rem;
+font-weight: bold;
+color: var(--primary);
+}
+/* Table Section */
+.card {
+background-color: var(--surface);
+border-radius: 8px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+padding: 20px;
+}
+.card-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+.card-header h2 {
+font-size: 1.2rem;
+color: var(--text);
+}
+.btn {
+background-color: var(--secondary);
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 4px;
+cursor: pointer;
+font-weight: 600;
+}
+.btn:hover {
+opacity: 0.9;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+}
+th, td {
+padding: 12px 15px;
+border-bottom: 1px solid var(--border);
+font-size: 0.9rem;
+}
+th {
+background-color: #f9fafb;
+color: var(--text-light);
+font-weight: 600;
+}
+.badge {
+padding: 4px 8px;
+border-radius: 12px;
+font-size: 0.75rem;
+font-weight: 600;
+}
+.badge.outreach { background-color: #e0f2fe; color: #0369a1; }
+.badge.negotiation { background-color: #fef3c7; color: #b45309; }
+.badge.closed { background-color: #d1fae5; color: #065f46; }
+.badge.followup { background-color: #fee2e2; color: #b91c1c; }
+</style>
+</head>
+<body>
+<aside>
+<div>
+<div class="brand">Daily Desherpotro</div>
+<ul class="nav-links">
+<li class="active"><a href="#">Ad Outreach CRM</a></li>
+<li><a href="#">Clients & Sponsors</a></li>
+<li><a href="#">Campaigns</a></li>
+<li><a href="#">Analytics</a></li>
+</ul>
+</div>
+<div style="padding: 20px; font-size: 0.8rem; opacity: 0.7;">
+Daily Desherpotro v1.0
+</div>
+</aside>
+<main>
+<header>
+<h1>Ad Outreach CRM Dashboard</h1>
+<div class="user-profile">Raihan Khan (raihankhan7711@gmail.com)</div>
+</header>
+<div class="content-body">
+<div class="stats-grid">
+<div class="stat-card">
+<h3>Total Outreach Leads</h3>
+<div class="value">24</div>
+</div>
+<div class="stat-card">
+<h3>Active Negotiations</h3>
+<div class="value">8</div>
+</div>
+<div class="stat-card">
+<h3>Closed Deals</h3>
+<div class="value">5</div>
+</div>
+<div class="stat-card">
+<h3>Pending Follow-ups</h3>
+<div class="value">11</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>Recent Advertiser Prospects</h2>
+<button class="btn">+ Add Prospect</button>
+</div>
+<table>
+<thead>
+<tr>
+<th>Company / Brand</th>
+<th>Contact Person</th>
+<th>Email</th>
+<th>Status</th>
+<th>Last Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bKash Limited</td>
+<td>Support Team</td>
+<td>support@bkash.com</td>
+<td><span class="badge negotiation">Negotiation</span></td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td>Taptap Send</td>
+<td>Amanda</td>
+<td>support@taptapsend.com</td>
+<td><span class="badge outreach">Outreach Sent</span></td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>Kohinoor Chemical (Tibet/Sandalina)</td>
+<td>Marketing Dept</td>
+<td>info@kccl-bd.com</td>
+<td><span class="badge followup">Follow-up Needed</span></td>
+<td>2026-12-10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</body>
+</html>
